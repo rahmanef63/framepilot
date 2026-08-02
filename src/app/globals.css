@@ -1,0 +1,554 @@
+/* ============================================================
+   Camera Angle Guide Pro — Data Prompt
+   Design tokens ported from the ds-a design system (Rupa preset).
+   SSOT: this file is the only place raw color/font/shadow values live.
+   Everything downstream references var(--token).
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap");
+
+/* ---------- THEME PRESET — Rupa (warm ivory + Claude terracotta) ---------- */
+:root {
+  --background: #F0EEE6;
+  --foreground: #1A1915;
+  --card: #FAF9F5;
+  --card-foreground: #1A1915;
+  --popover: #FAF9F5;
+  --popover-foreground: #1A1915;
+  --primary: #D97757;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E7E4D9;
+  --secondary-foreground: #33302B;
+  --muted: #E7E4D9;
+  --muted-foreground: #6B665C;
+  --accent: #EAE6DC;
+  --accent-foreground: #33302B;
+  --destructive: #BF4D3A;
+  --destructive-foreground: #FFFFFF;
+  --border: #DBD7CB;
+  --input: #DBD7CB;
+  --ring: #D97757;
+
+  --border-strong: #1A1915;
+  --highlight: #EFD4AC;
+  /* highlight is a FIXED light sand in both themes, so its ink must be fixed dark
+     too — never var(--foreground) (which flips to near-white in dark → illegible). */
+  --highlight-foreground: #1A1915;
+  --overlay: rgba(20, 20, 18, .5);
+
+  --sidebar: #FAF9F5;
+  --sidebar-foreground: #1A1915;
+  --sidebar-primary: #D97757;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAE6DC;
+  --sidebar-accent-foreground: #33302B;
+  --sidebar-border: #DBD7CB;
+  --sidebar-ring: #D97757;
+
+  --chart-1: #D97757;
+  --chart-2: #C79A6B;
+  --chart-3: #8FA68E;
+  --chart-4: #B0885F;
+  --chart-5: #6E6A62;
+
+  --radius: 10px;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Plus Jakarta Sans", Georgia, serif;
+  --font-mono: "Plus Jakarta Sans", ui-monospace, "JetBrains Mono", monospace;
+  --tracking-normal: 0em;
+
+  --shadow-2xs: 0 1px 2px rgba(26, 25, 21, .04);
+  --shadow-xs:  0 1px 2px rgba(26, 25, 21, .05);
+  --shadow-sm:  0 1px 2px rgba(26, 25, 21, .06);
+  --shadow:     0 1px 3px rgba(26, 25, 21, .08);
+  --shadow-md:  0 4px 12px rgba(26, 25, 21, .10);
+  --shadow-lg:  0 8px 24px rgba(26, 25, 21, .12);
+  --shadow-xl:  0 16px 40px rgba(26, 25, 21, .16);
+  --shadow-2xl: 0 20px 60px rgba(26, 25, 21, .28);
+
+  /* --- derived signal tokens --- */
+  --primary-soft: color-mix(in srgb, var(--primary) 15%, transparent);
+  --subtle-foreground: color-mix(in srgb, var(--muted-foreground) 60%, var(--background));
+  --stripe: color-mix(in srgb, var(--foreground) 6%, transparent);
+
+  /* --- radius scale --- */
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 6px);
+  --radius-pill: 999px;
+
+  /* --- borders --- */
+  --border-width: 1.5px;
+  --border-width-strong: 2px;
+
+  /* --- elevation --- */
+  --elevation-overlay: var(--shadow-lg);
+  --elevation-modal: var(--shadow-2xl);
+
+  /* --- motion --- */
+  --motion-fast: 120ms;
+  --motion: 160ms;
+  --ease: ease;
+
+  /* --- focus + hit target --- */
+  --focus-ring: 0 0 0 2px var(--ring);
+  --hit-min: 44px;
+
+  /* --- type scale --- */
+  --fs-display: 34px;  --lh-display: 42px;
+  --fs-h1: 25px;       --lh-h1: 32px;
+  --fs-h2: 19px;       --lh-h2: 26px;
+  --fs-body: 15px;     --lh-body: 22px;
+  --fs-label: 13px;    --lh-label: 18px;
+  --fs-caption: 12px;  --lh-caption: 16px;
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700; --fw-black: 800;
+}
+
+/* ---------- Dark variant (kept for parity; app defaults to light) ---------- */
+:root[data-theme="dark"] {
+  --background: #262624;
+  --foreground: #F4F3EE;
+  --card: #30302E;
+  --card-foreground: #F4F3EE;
+  --popover: #30302E;
+  --popover-foreground: #F4F3EE;
+  --primary: #D97757;
+  --primary-foreground: #FFFFFF;
+  --secondary: #3B3A37;
+  --secondary-foreground: #F4F3EE;
+  --muted: #3B3A37;
+  --muted-foreground: #B7B3AA;
+  --accent: #3B3A37;
+  --accent-foreground: #F4F3EE;
+  --destructive: #E06A50;
+  --destructive-foreground: #FFFFFF;
+  --border: #45443F;
+  --input: #45443F;
+  --ring: #D97757;
+  --border-strong: #6E6A62;
+  --highlight: #EFD4AC;
+  --overlay: rgba(0, 0, 0, .6);
+  --sidebar: #30302E;
+  --sidebar-border: #45443F;
+  --shadow-2xl: 0 20px 60px rgba(0, 0, 0, .60);
+}
+
+/* ---------- resets ---------- */
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+/* ---------- app shell (root frame) ---------- */
+/* Desktop = fixed shell locked to the viewport, no page scroll (perfect — do not
+   touch). height / overflow / safe-area MUST live here as a CLASS, not inline on
+   Shell.tsx, so the ≤820 rule below can override them (an inline style can't be
+   beaten by a class media-query). dvh = the currently-visible height, so the app
+   never hides its bottom behind mobile Safari's URL bar. env() safe-area is real
+   only because layout.tsx sets viewport-fit=cover (0 on desktop). */
+.app-shell {
+  position: relative;
+  display: flex;
+  height: 100dvh;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* ---------- MOBILE (≤820): natural document scroll ----------
+   Kill the fixed-height machinery so iOS Safari drives its own URL bar / status
+   bar over a normally-scrolling document (the reliable pattern). The shell grows
+   with content; the DOCUMENT scrolls, not a nested box. Safe-area padding stays:
+   the top inset clears the status bar at scroll-0, the bottom inset clears the
+   home indicator at the page end. */
+@media (max-width: 820px) {
+  /* Content routes (library / docs / panduan / landing) scroll the document. */
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  /* The 3D editor route is the exception: pin the shell to a fixed, non-scrolling
+     frame so the editor's 3-zone grid (strip / canvas / controller) fills exactly
+     one screen and the canvas stays a stable orbit/pinch target (a scrolling page
+     made the small viewport a moving target = "susah digerakan"). :has() scopes
+     the fixed frame to the editor route only. */
+  .app-shell:has(.cag-editor) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* Frame management moved to the in-page top strip on mobile → hide the now-
+     redundant drawer copy + its heading. display:none is a toggle (the element
+     stays in the DOM), so the OutlineSidebar portal target is NOT broken. */
+  #fp-studio-slot,
+  .fp-scene-heading {
+    display: none !important;
+  }
+  /* Editor mobile: the tabbar becomes the SINGLE top bar (it grows a ☰ drawer
+     trigger, .tabbar-burger), so hide the whole app header entirely — its project
+     actions (the old ⋯ menu) move into the ☰ drawer via #fp-drawer-actions. The app
+     nav + actions fill the otherwise-empty drawer. Editor-scoped via :has so the
+     library/docs mobile headers keep their own header. */
+  .app-shell:has(.cag-editor) .app-header {
+    display: none;
+  }
+  .app-shell:has(.cag-editor) .fp-drawer-nav {
+    display: flex;
+  }
+  .app-shell:has(.cag-editor) .fp-drawer-actions-wrap {
+    display: block;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-normal, 0em);
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--foreground); }
+
+button { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radius-sm); }
+::-webkit-scrollbar-track { background: transparent; }
+
+.ds-hatch {
+  background-color: var(--muted);
+  background-image: repeating-linear-gradient(45deg, var(--stripe) 0 6px, transparent 6px 12px);
+}
+
+@keyframes ds-ovin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ds-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- responsive: Library SplitView ---------- */
+/* SplitView is inline-styled (a fixed 288px list beside the inspector). On
+   tablet/phone stack the two panes vertically. !important is needed only where
+   an inline style (width, border-right) has to be overridden. */
+@media (max-width: 768px) {
+  .fp-split { flex-direction: column; }
+  .fp-split-list {
+    width: 100% !important;
+    max-height: 38vh;
+    border-right: none !important;
+    border-bottom: var(--border-width) solid var(--border) !important;
+  }
+}
+
+/* ---------- responsive: off-canvas sidebar drawer (≤820) ---------- */
+/* Below tablet the in-flow 72/246px sidebar permanently eats the viewport and
+   the content column is clipped by the Shell's overflow:hidden root. Turn the
+   sidebar into an overlay drawer so content spans the full width; the scrim
+   (rendered right after the <aside> inside Sidebar, so `.fp-sidebar.open ~
+   .fp-scrim` can light it) closes it on tap. Desktop keeps the inline styles.
+   ≤820 (not ≤768) aligns the drawer with the editor's mobile 3-zone layout +
+   the #fp-studio-slot hide, so the 769–820 tablet band has no empty in-flow rail. */
+.fp-scrim { display: none; }
+/* Mobile drawer nav (rendered in Sidebar on Studio) — hidden on desktop; the ≤820
+   editor rule flips it to display:flex. A column of horizontal NavItems. */
+.fp-drawer-nav { display: none; flex-direction: column; gap: 2px; margin-bottom: 8px; flex: none; }
+/* Mobile editor: the project actions (portaled from EditorHeaderActions) live in the
+   drawer since the header is hidden. Both hidden on desktop (the ⋯ header menu owns
+   them there); the ≤820 editor rule flips them on. */
+.fp-drawer-actions-wrap { display: none; flex: none; margin: 2px 0 8px; }
+.fp-drawer-heading { font: 700 9.5px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); padding: 6px 6px 4px; }
+#fp-drawer-actions { display: flex; flex-direction: column; gap: 2px; }
+@media (max-width: 820px) {
+  .fp-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: 246px !important;
+    transform: translateX(-100%);
+    transition: transform var(--motion) var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+  .fp-sidebar.open { transform: none; }
+  .fp-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: var(--overlay);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion) var(--ease);
+  }
+  .fp-sidebar.open ~ .fp-scrim { opacity: 1; pointer-events: auto; }
+}
+
+/* ---------- responsive: header wrap (library breadcrumb bar) ---------- */
+/* The Shell <Header> is an inline-styled flex row with no wrap: on narrow
+   screens its breadcrumb + stats pill + Skema/Ekspor/Impor buttons overflow-x.
+   Let the row wrap. Safe globally — the public header + editor .e-header already
+   wrap, and the landing hero <header> is a column so wrap is a no-op there. */
+header { flex-wrap: wrap; }
+
+/* ---------- app header (3-section bar: left crumb · center nav · right CRUD) ---------- */
+.app-header {
+  flex: none;
+  display: grid;
+  /* minmax(0,…) lets the side tracks shrink (crumb/name truncate) instead of
+     overflowing when the 3 sections get tight */
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--card);
+  /* Global chrome reads as a distinct, elevated bar ABOVE each screen's own
+     feature header (the sub-header/tab bar below) — a clear app↔feature seam. */
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 4px 12px -8px rgba(0, 0, 0, 0.16);
+}
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.app-header-burger {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font: 700 14px var(--font-mono);
+  display: grid;
+  place-items: center;
+}
+.app-header-brand { display: inline-flex; flex: none; }
+.app-header-brandword { font: 500 12px var(--font-mono); color: var(--muted-foreground); white-space: nowrap; }
+.app-header-sep { color: var(--subtle-foreground); flex: none; }
+.app-header-crumb {
+  font: 700 14px var(--font-sans);
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-header-center { display: flex; justify-content: center; min-width: 0; }
+.app-hnav { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.app-header-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.app-header-stats {
+  font: 600 11px var(--font-mono);
+  color: var(--muted-foreground);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+
+/* editor project CRUD portaled into #fp-header-actions (both are display:contents,
+   so these lay out as direct flex items of .app-header-right) */
+.ehx { display: contents; }
+/* contents = the wrapped 🎓 / Simpan buttons lay out inline in the header (desktop);
+   the ≤820 editor rule flips these to display:none (folded into the ⋯ menu). Kept in
+   CSS (not inline) so the media-query override can win. */
+.ehx-tour, .ehx-save { display: contents; }
+.ehx-name {
+  width: 180px;
+  min-width: 90px;
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--foreground);
+  font: 500 13px var(--font-sans);
+  padding: 7px 10px;
+}
+.ehx-name:focus { outline: 2px solid var(--ring); outline-offset: 1px; }
+.ehx-autosave { font: 500 10px var(--font-mono); color: var(--muted-foreground); white-space: nowrap; }
+.ehx-autosave.on { color: var(--chart-3); }
+.ehx-history { display: inline-flex; gap: 2px; }
+
+/* Keep the 3-section row from colliding on laptops: below ~1180px the Studio's
+   wide project CRUD + center nav + breadcrumb no longer fit, so drop the wordmark
+   + autosave + undo/redo icons (undo/redo stay in the ⋯ menu) and let the name
+   input shrink — the single row then holds down to the ≤768 stack. */
+@media (max-width: 1180px) {
+  .app-header-brandword { display: none; }
+  .ehx-autosave { display: none; }
+  .ehx-history { display: none; }
+  .ehx-name { width: auto; flex: 1 1 110px; min-width: 90px; max-width: 200px; }
+}
+/* phones + small tablets: stack — the nav drops to its own row */
+@media (max-width: 768px) {
+  .app-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 8px 12px;
+  }
+  .app-header-left { flex: 1 1 auto; order: 1; min-width: 0; }
+  .app-header-right { order: 2; }
+  .app-header-center {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    /* padding so the active pill's focus ring isn't clipped by the scroll box */
+    padding: 4px;
+    scroll-padding-inline: 4px;
+  }
+}
+
+/* ---------- touch targets (coarse pointer only — desktop density unchanged) --- */
+@media (pointer: coarse) {
+  button { min-height: 40px; }
+  .cag-editor button { min-height: 40px; }
+  /* selects (aspect/fps + the camera-brand pickers) were ~32px — bump to the touch min */
+  .cag-editor select { min-height: 40px; }
+  /* keep dense editor micro-controls (outline folds, row icons, HUD maximise) tight */
+  .cag-editor .fold,
+  .cag-editor .ico,
+  .cag-editor .maxbtn { min-height: 0; }
+}
+
+/* ---------- global horizontal-overflow guard ---------- */
+/* Belt-and-braces after the header-wrap fix above: nothing may scroll the page
+   sideways at any width. Wide content (library table, frames strip) scrolls
+   inside its own overflow container, never the page body. */
+body { overflow-x: hidden; }
+
+/* ---------- /docs (standalone, TOC + content) ---------- */
+.docs-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.docs-toc {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.docs-toc-h {
+  font: 700 9.5px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  padding: 0 10px 6px;
+}
+.docs-toc-a {
+  font: 500 13px var(--font-sans);
+  color: var(--muted-foreground);
+  text-decoration: none;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  border-left: 2px solid transparent;
+}
+.docs-toc-a:hover { color: var(--foreground); background: var(--muted); }
+.docs-toc-a.active { color: var(--primary); border-left-color: var(--primary); font-weight: 700; }
+.docs-body { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+.docs-section { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 84px; }
+.docs-h2 { font: 800 22px/1.2 var(--font-sans); color: var(--foreground); margin: 0; }
+.docs-lead { font: 500 15px/1.55 var(--font-sans); color: var(--foreground); margin: 0; }
+.docs-p { font: 400 14px/1.7 var(--font-sans); color: var(--muted-foreground); margin: 0; }
+.docs-list { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+.docs-list li { font: 400 13px/1.5 var(--font-sans); color: var(--muted-foreground); }
+.docs-steps { display: flex; flex-direction: column; gap: 10px; }
+.docs-step {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.docs-step-n { font: 700 13px var(--font-mono); color: var(--subtle-foreground); flex: none; }
+.docs-step-t { font: 700 14px var(--font-sans); color: var(--foreground); margin-bottom: 3px; }
+.docs-step-d { font: 400 13px/1.55 var(--font-sans); color: var(--muted-foreground); }
+@media (max-width: 720px) {
+  .docs-wrap { grid-template-columns: 1fr; gap: 18px; padding: 20px 16px 48px; }
+  .docs-toc {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+  .docs-toc-h { display: none; }
+  .docs-toc-a { border-left: none; border-bottom: 2px solid transparent; padding: 6px 9px; }
+  .docs-toc-a.active { border-left: none; border-bottom-color: var(--primary); }
+}
+
+/* "New version available" toast (UpdateToast). Top-center so it never collides with
+   the mobile bottom dock; pinned above the safe-area inset. */
+.fp-update-toast {
+  position: fixed;
+  z-index: 300;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 16px;
+  background: var(--popover, var(--card));
+  color: var(--foreground);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lg);
+  font: 600 13px var(--font-sans);
+  animation: fp-ut-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fp-ut-in {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.fp-update-toast .fp-ut-msg { white-space: nowrap; }
+.fp-update-toast button { border: 0; cursor: pointer; font-family: var(--font-sans); }
+.fp-update-toast .fp-ut-reload {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  font-size: 13px;
+}
+.fp-update-toast .fp-ut-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.fp-update-toast .fp-ut-close:hover { color: var(--foreground); }

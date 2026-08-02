@@ -1,0 +1,66 @@
+{
+  "name": "camera-angle-guide-data-prompt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-based 3D camera previsualization and shot planner for designing scenes, frames, camera angles, lenses, and movements — and encoding them into AI-video-ready prompts (Runway, Kling, Veo, Luma, and more).",
+  "license": "MIT",
+  "author": "Abdurrahman Fakhrul (@rahmanef63)",
+  "homepage": "https://frame-pilot.rahmanef.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanef63/framepilot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanef63/framepilot/issues"
+  },
+  "keywords": [
+    "three.js",
+    "webgl",
+    "previsualization",
+    "previz",
+    "camera",
+    "cinematography",
+    "camera-angles",
+    "storyboard",
+    "shot-planner",
+    "ai-video",
+    "prompt-engineering",
+    "text-to-video",
+    "nextjs",
+    "react",
+    "convex",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint && npm run build",
+    "test:smoke": "playwright test",
+    "serve:standalone": "rm -rf .next/standalone/.next/static .next/standalone/public && cp -r .next/static .next/standalone/.next/static && cp -r public .next/standalone/public && node .next/standalone/server.js",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "dependencies": {
+    "@convex-dev/auth": "^0.0.91",
+    "convex": "^1.32.0",
+    "lucide-react": "^1.24.0",
+    "next": "^16.2.10",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "three": "0.161.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "22.10.7",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "0.161.0",
+    "typescript": "5.7.3"
+  }
+}
