@@ -20,3 +20,6 @@ npm-debug.log*
 # Convex snapshot exports — contain user data (emails); never commit
 /backups
 *-convex-*.zip
+
+# Local MSO runtime state — never commit
+.mso/
